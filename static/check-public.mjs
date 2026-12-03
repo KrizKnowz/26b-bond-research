@@ -4,7 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {PublicStore,csvCell} from './public-store.js';
-import {adaptiveGridRows} from './trackers.js';
+import {adaptiveGridRows,adaptiveBucketChoices,adaptiveBucketComparison,adaptiveBucketIntervals} from './trackers.js';
 const root=path.resolve(import.meta.dirname,'..');
 const json=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
 const manifest=await json('data/manifest.json'),chunks=[];
@@ -49,6 +49,21 @@ if(catalog.adaptive_research){
   const filters={bics_sector:example.bics_sector,rating_bucket:example.rating_bucket,tracker_label:example.tracker_label,model:example.model};
   const filtered=adaptiveGridRows(a.grid_metrics,filters);assert.equal(filtered.length,1);assert.deepEqual(filtered[0],example);
   assert.equal(adaptiveGridRows(a.grid_metrics,{bics_sector:'NOT_A_SECTOR'}).length,0);
+  const choices=adaptiveBucketChoices(a.grid_metrics);assert.ok(choices.length);
+  assert.equal(choices.reduce((total,cell)=>total+cell.n,0),a.assessment.n);
+  assert.ok(choices[0].supported_pair);
+  for(const cell of choices){
+    const groups=adaptiveBucketComparison(a.grid_metrics,cell.bics_sector,cell.rating_bucket,a.selected_models);
+    assert.equal(groups.reduce((total,group)=>total+(group.sample?.n||0),0),cell.n);
+    for(const group of groups)for(const pair of group.models)if(pair.baseline&&pair.selected){
+      assert.equal(pair.baseline.n,pair.selected.n);assert.equal(pair.baseline.bonds,pair.selected.bonds);
+      assert.equal(pair.change,pair.selected.mae_bps-pair.baseline.mae_bps);
+    }
+    for(const interval of adaptiveBucketIntervals(a.interval_coverage,cell.bics_sector,cell.rating_bucket,a.selected_models)){
+      const sample=groups.find(group=>group.status===interval.status).sample;
+      for(const band of [interval.ninety,interval.ninetyfive].filter(Boolean))assert.equal(band.n+band.unavailable_rows,sample.n);
+    }
+  }
   assert.ok(catalog.downloads.some(d=>d.id==='adaptive_predictions_parquet'));
   const intervals=catalog.downloads.filter(d=>d.id.startsWith('adaptive_interval_predictions_parquet_'));
   assert.equal(intervals.length,new Set(a.interval_coverage.filter(r=>r.grouping==='month').map(r=>r.group)).size);
