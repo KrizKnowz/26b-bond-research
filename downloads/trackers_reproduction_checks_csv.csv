@@ -1,0 +1,2 @@
+check,expected,actual,difference,passed,applicable,reason
+Historical supplied-cohort reproduction,,,,,False,Explicit full-common sample uses the current forecast population; supplied historical aggregates are contextual.

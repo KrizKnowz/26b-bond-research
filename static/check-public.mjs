@@ -4,6 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {PublicStore,csvCell} from './public-store.js';
+import {adaptiveGridRows} from './trackers.js';
 const root=path.resolve(import.meta.dirname,'..');
 const json=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
 const manifest=await json('data/manifest.json'),chunks=[];
@@ -24,12 +25,34 @@ for(const test of await json('data/verification.json')){
 const records=store.predictions({cusip:'00130HCK9',start:'2026-07-09',end:'2026-07-09'});assert.equal(records.total,2);assert.equal(records.rows[0].actual_price,101.49);
 assert.equal(store.bond('00130HCK9',{start:'2026-07-09',end:'2026-07-09'}).series.length,2);
 assert.equal(store.buckets({group:'liquidity'}).rows.reduce((s,r)=>s+r.n,0),actual.selection.n);
-assert.equal(store.select({start_time:'15:30',end_time:'16:00'}).length,0);
+if(lab)assert.equal(store.select({start_time:'15:30',end_time:'16:00'}).length,0);
 assert.ok(store.select({session:'all',evaluation_run:'saved'}).length>actual.selection.n);
 assert.equal(store.predictions({q:'NO_MATCH_AT_ALL'}).total,0);
 assert.throws(()=>store.select({start_time:'15:30',end_time:'10:00'}));
 assert.equal(csvCell('=bad()'),"'=bad()");assert.equal(csvCell('a,b'),'"a,b"');assert.equal(csvCell(-1),'-1');
 const csv=await store.export({kind:'predictions',cusip:'00130HCK9',start:'2026-07-09',end:'2026-07-09'}).blob.text();assert.equal(csv.trim().split('\r\n').length,3);
-for(const file of [...catalog.downloads,...lab.downloads]){const b=await fs.readFile(path.join(root,file.url));assert.equal(createHash('sha256').update(b).digest('hex'),file.sha256);assert.ok(b.length<100*1024*1024);}
+for(const file of [...catalog.downloads,...(lab?.downloads||[])]){const b=await fs.readFile(path.join(root,file.url));assert.equal(createHash('sha256').update(b).digest('hex'),file.sha256);assert.ok(b.length<100*1024*1024);assert.ok(!file.url.startsWith('/'));}
 assert.ok(!(await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="/static/'));
-console.log(`Passed: ${actual.selection.n.toLocaleString()} exact evaluation trades, all model/daily metrics, bond exploration, filters, CSV exports and ${catalog.downloads.length+lab.downloads.length} downloads.`);
+assert.ok(!catalog.downloads.some(d=>d.id.startsWith('bloomberg_raw_')));
+assert.equal(catalog.defaults.end,catalog.prediction_period.end);
+assert.deepEqual(store.request('/api/lab/runs').runs,lab?[lab]:[]);
+if(!lab){assert.equal(manifest.evaluation,null);assert.equal(catalog.evaluation,null);assert.throws(()=>store.select({evaluation_run:'experiment_not_in_snapshot'}));}
+for(const key of ['tracker_research','adaptive_research'])if(catalog[key]){
+  assert.equal(catalog[key].snapshot_run_id,manifest.snapshot);
+  for(const [id,run] of Object.entries(catalog[key].source_runs))assert.equal(catalog.sources.find(s=>s.id===id)?.run_id,run);
+}
+if(catalog.adaptive_research){
+  const a=catalog.adaptive_research;
+  assert.equal(a.assessment.end,catalog.prediction_period.end);
+  for(const model of new Set(a.grid_metrics.map(r=>r.model)))assert.equal(a.grid_metrics.filter(r=>r.model===model).reduce((s,r)=>s+r.n,0),a.assessment.n);
+  const example=a.grid_metrics.find(r=>r.tracker_label==='Tracker');assert.ok(example);
+  const filters={bics_sector:example.bics_sector,rating_bucket:example.rating_bucket,tracker_label:example.tracker_label,model:example.model};
+  const filtered=adaptiveGridRows(a.grid_metrics,filters);assert.equal(filtered.length,1);assert.deepEqual(filtered[0],example);
+  assert.equal(adaptiveGridRows(a.grid_metrics,{bics_sector:'NOT_A_SECTOR'}).length,0);
+  assert.ok(catalog.downloads.some(d=>d.id==='adaptive_predictions_parquet'));
+  const intervals=catalog.downloads.filter(d=>d.id.startsWith('adaptive_interval_predictions_parquet_'));
+  assert.equal(intervals.length,new Set(a.interval_coverage.filter(r=>r.grouping==='month').map(r=>r.group)).size);
+  assert.ok(catalog.downloads.some(d=>d.id==='trackers_labeled_predictions_parquet'));
+  console.log(`Adaptive: ${a.assessment.n.toLocaleString()} assessment trades, ${a.grid_metrics.length} grid rows, sector/rating/Tracker/model filters, ${intervals.length} interval partitions.`);
+}
+console.log(`Passed: ${actual.selection.n.toLocaleString()} exact evaluation trades, all model/daily metrics, bond exploration, filters, CSV exports and ${catalog.downloads.length+(lab?.downloads?.length||0)} downloads.`);

@@ -7,14 +7,14 @@ worker.onerror=()=>{for(const request of pending.values())request.reject(Error('
 export async function publicApi(path,params={}){
   if(path==='/api/catalog')return saved('catalog');
   if(path==='/api/lab/options')return saved('lab-options');
-  if(path==='/api/lab/runs')return {runs:[await saved('lab')],active_job:null};
-  if(path.startsWith('/api/lab/runs/')){const lab=await saved('lab');if(path==='/api/lab/runs/'+lab.run_id)return lab;}
+  if(path==='/api/lab/runs'){const lab=await saved('lab');return {runs:lab?[lab]:[],active_job:null};}
+  if(path.startsWith('/api/lab/runs/')){const lab=await saved('lab');if(lab&&path==='/api/lab/runs/'+lab.run_id)return lab;}
   if(path==='/api/summary'){
     const c=await saved('catalog'),d=c.defaults;
     const same=['sector','rating','membership','liquidity','cusip','q'].every(k=>!params[k]||params[k]==='all')&&
       (!params.start||params.start===d.start)&&(!params.end||params.end===d.end)&&
       (!params.start_time||params.start_time===d.start_time)&&(!params.end_time||params.end_time===d.end_time)&&
-      params.session!=='all'&&(!params.evaluation_run||params.evaluation_run===c.evaluation.run_id);
+      params.session!=='all'&&(!params.evaluation_run||params.evaluation_run===(c.evaluation?.run_id||'saved'));
     if(same)return saved('default-summary');
   }
   return new Promise((resolve,reject)=>{const id=++next;pending.set(id,{resolve,reject});worker.postMessage({id,path,params});});

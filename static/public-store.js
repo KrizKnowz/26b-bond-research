@@ -15,7 +15,8 @@ export class PublicStore {
     for(const name of this.names)this.columns[name]=chunks.flatMap(chunk=>{const c=chunk.columns.find(x=>x.name===name);if(!c)throw Error('Published data column is missing: '+name);return c.dictionary?c.values.map(v=>v<0?null:c.dictionary[v]):c.values;});
     this.n=this.columns.cusip.length;
     if(this.n!==manifest.rows||this.names.some(k=>this.columns[k].length!==this.n))throw Error('Published data count does not match its manifest.');
-    if(this.columns.custom_price.filter(v=>v!=null).length!==manifest.evaluation.n)throw Error('Published evaluation cohort does not match its manifest.');
+    if(Boolean(lab)!==Boolean(manifest.evaluation))throw Error('Published experiment and evaluation metadata disagree.');
+    if(manifest.evaluation&&this.columns.custom_price.filter(v=>v!=null).length!==manifest.evaluation.n)throw Error('Published evaluation cohort does not match its manifest.');
   }
   row(i){const r=Object.fromEntries(this.names.map(k=>[k,this.columns[k][i]])),b=this.bondMap.get(r.cusip)||{};return {...r,name:b.name,issuer:b.issuer,sector:r.bics_sector,rating:r.rating_bucket,reference_sector:b.sector};}
   select(params={}){
@@ -28,9 +29,9 @@ export class PublicStore {
     else if(params.session&&!['core','all'].includes(params.session))throw Error('Invalid session.');
     for(const name of ['start','end'])if(params[name]&&(!/^\d{4}-\d{2}-\d{2}$/.test(params[name])||!Number.isFinite(Date.parse(params[name]))))throw Error('Use YYYY-MM-DD dates.');
     if(params.start&&params.end&&params.start>params.end)throw Error('Start date must not be after end date.');
-    if(params.evaluation_run&&params.evaluation_run!=='saved'&&params.evaluation_run!==this.lab.run_id)throw Error('This experiment is not included in the published snapshot.');
+    if(params.evaluation_run&&params.evaluation_run!=='saved'&&params.evaluation_run!==this.lab?.run_id)throw Error('This experiment is not included in the published snapshot.');
     for(const [key,col] of [['sector','bics_sector'],['rating','rating_bucket'],['membership','membership'],['liquidity','liquidity_tier'],['cusip','cusip']])if(!all(params[key]))checks.push([c[col],params[key]]);
-    const useLab=params.evaluation_run!=='saved',rows=[];
+    const useLab=Boolean(this.lab)&&params.evaluation_run!=='saved',rows=[];
     const query=(params.q||'').toLowerCase();
     for(let i=0;i<this.n;i++){
       if(useLab&&c.custom_price[i]==null)continue;
@@ -80,10 +81,10 @@ export class PublicStore {
     if(path==='/api/predictions')return this.predictions(params);
     if(path==='/api/export')return this.export(params);
     if(path==='/api/lab/options')return this.options;
-    if(path==='/api/lab/runs')return {runs:[this.lab],active_job:null};
-    const route='/api/lab/runs/'+this.lab.run_id;
+    if(path==='/api/lab/runs')return {runs:this.lab?[this.lab]:[],active_job:null};
+    const route=this.lab?'/api/lab/runs/'+this.lab.run_id:null;
     if(path===route)return this.lab;
-    if(path===route+'/predictions')return this.predictions({cusip:params.cusip,page:params.page,page_size:params.page_size,evaluation_run:this.lab.run_id,session:'all'});
+    if(this.lab&&path===route+'/predictions')return this.predictions({cusip:params.cusip,page:params.page,page_size:params.page_size,evaluation_run:this.lab.run_id,session:'all'});
     throw Error('This resource is not part of the saved public snapshot.');
   }
 }

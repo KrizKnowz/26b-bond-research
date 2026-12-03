@@ -2,7 +2,7 @@
   "config": {
     "band_start": "2026-04-01",
     "bootstrap_repetitions": 500,
-    "calendar_file": "reference/comovement/event_calendar_2026.csv",
+    "calendar_file": "reference/comovement/event_calendar_2026_through_2026-11-30.csv",
     "clock_minutes": 5,
     "development_end": "2026-06-30",
     "group_betas": {
@@ -14,10 +14,10 @@
     "minimum_calibration_rows": 100,
     "minimum_daily_returns": 40,
     "minimum_intervals": 30,
-    "oas_file": "data/external/comovement/fred_hy_oas.csv",
+    "oas_file": "data/external/comovement/2026-11-30/fred_hy_oas.csv",
     "quote_age_seconds": 120.0,
     "random_seed": 20261103,
-    "sample_end": "2026-09-25",
+    "sample_end": "2026-11-30",
     "sample_start": "2026-01-02",
     "selection_end": "2026-03-31",
     "spread_fit_end": "2026-03-31",

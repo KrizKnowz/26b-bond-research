@@ -2,13 +2,15 @@
 
 An interactive, read-only GitHub Pages snapshot of the corporate-bond price-prediction research website.
 
-**Data through 2026-09-25.** The default comparison uses 336,904 identical out-of-sample trades from 2026-03-02 through 2026-09-25. The archive contains 405,564 saved three-model observations and 1,617 bond reference records.
+**Data through 2026-11-30.** The default comparison uses 469,049 identical out-of-sample trades from 2026-03-02 through 2026-11-30. The archive contains 564,992 saved three-model observations and 1,687 bond reference records.
 
 ## Features
 
 - Previous-price regression (B3), ETF-adjusted fair value (P1), and ETF-adjusted fair value + regression (P1 → B3).
 - Date/time and sector/rating/liquidity/ETF filters; daily errors, individual bond prices and bucket comparisons.
-- The latest saved walk-forward regression experiment, fitted coefficients, fold audits, predictions and downloadable artifacts.
+- The latest compatible saved walk-forward regression experiment when available; older experiments are never substituted for a new data snapshot.
+- ETF Tracker research and four adaptive experiments: monthly ETF sensitivity, market-aligned smoothing, regression losses, and conditional prediction intervals. Sector × rating × Tracker grids retain sparse cells and support filters.
+- Verified research reports, monthly tracking labels, model/interval predictions, fold audits and selection records. Large interval records are partitioned by assessment month.
 - Complete filtered CSV exports computed in the browser. CSV.gz files contain complete saved lab predictions.
 
 This deployment does **not** fit new models. Run the original Python application to create new experiments, then export a new snapshot.
@@ -19,7 +21,7 @@ Real bond-level prices, model predictions and reference fields were explicitly a
 
 Prices are historical transaction-price estimates, not live quotes. Reference classifications are retrospective. The saved baselines assume execution-time availability of earlier TRACE observations. Gaps and errors do not represent trading returns.
 
-The default sample is pinned to `experiment_7336a922c98f57571e6e` and verified against `dashboard_f7c9436738cf7088f55a`. Date/time filters narrow this same held-out sample; wider target times do not fabricate forecasts beyond it. The broader saved population is available through the data files for reproducibility.
+The default comparison uses all saved common-model out-of-sample predictions in the core session from `dashboard_fc2e868c9d8092b143f6`. No compatible regression-lab run exists for this snapshot, so an older experiment is not substituted. January–February supply initial training; forecasts begin in March. The broader saved population is available through the data files for reproducibility. The adaptive experiments use May–June for development and July–November for assessment, with October–November reported separately. Research modules clearly state their own sample periods.
 
 ## Serve locally
 

@@ -12,7 +12,7 @@ export class RegressionLab extends LocalLab {
     if(this.runs.length)await this.loadRun(this.runs[0].run_id,false);
   }
   resultHTML(){return super.resultHTML().replace(/<div class="heading-actions"><button[^>]*id="lab-restore"[\s\S]*?<\/button><\/div>/,'');}
-  emptyResults(){return '<section class="panel"><div class="panel-body">Loading the saved experiment…</div></section>';}
+  emptyResults(){return this.runs?.length?'<section class="panel"><div class="panel-body">Loading the saved experiment…</div></section>':'<section class="panel"><div class="panel-body"><h2>No lab run for this snapshot</h2><p>The overview uses all saved out-of-sample predictions. An older experiment is not substituted for the latest data.</p><p><a href="#trackers">Explore the current Tracker and adaptive valuation experiments</a>, including development selection, assessment results, the sector × rating grid and research downloads.</p></div></section>';}
   isRunning(){return false;}
   submit(){throw Error('New regressions run in the local research application.');}
 }

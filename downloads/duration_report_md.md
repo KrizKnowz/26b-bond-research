@@ -1,30 +1,30 @@
 # Bond duration calculations
 
-Run `duration_565dcf412c0f00ca2aa4`. Historical yield window: 2025-01-01 to 2026-09-25.
+Run `duration_56b962cd4c0d3c02f1ee`. Historical yield window: 2025-01-01 to 2026-11-30.
 These are contractual maturity yield-duration proxies calculated from existing
 Bloomberg terms and dated YLD_YTM_MID observations. They are not option-adjusted
 effective durations and are not yet approved historical regression inputs.
 
 | Coverage | Count |
 | --- | ---: |
-| Reference requests retained | 1,620 |
-| Structurally eligible reference bonds | 1,509 |
-| Successfully calculated bond-date observations | 434,324 |
-| Bonds with a calculated duration | 1,267 |
-| Calculations on the final date | 1,254 |
-| Same-date historical quote matches | 434,322 |
-| Calculations passing the diagnostic price/yield screen | 433,895 |
+| Reference requests retained | 1,690 |
+| Structurally eligible reference bonds | 1,563 |
+| Successfully calculated bond-date observations | 492,800 |
+| Bonds with a calculated duration | 1,322 |
+| Calculations on the final date | 1,293 |
+| Same-date historical quote matches | 492,798 |
+| Calculations passing the diagnostic price/yield screen | 492,161 |
 
 Coupon cycles that cannot be reconciled with maturity exclude
-94
-bonds. Another 147
+98
+bonds. Another 139
 structurally eligible bonds have no supported valuation dates (for example,
 unresolved first coupons or dates preceding the current issue terms).
 These are explicit missing calculations, not zero durations. Latest-source
 failure states remain visible; an older successful calculation is not substituted.
 
-Latest available modified duration: median 3.266
-years; 10th–90th percentiles 1.680–5.288
+Latest available modified duration: median 3.211
+years; 10th–90th percentiles 1.501–5.236
 years. Each row retains its own yield date and age; a latest value is not
 necessarily dated on the final study date. No missing observation is backfilled.
 
@@ -63,9 +63,9 @@ historical dates or treated as the same measure as the computed proxy.
 
 Same-date two-sided bid/ask midpoints provide an independent diagnostic.
 The tolerance is max(0.50 clean-price points, 0.5% of quoted midpoint).
-99.904% of matched quote comparisons
+99.882% of matched quote comparisons
 fall within that tolerance. The median absolute implied-price difference is
-0.00266 points per 100 face.
+0.00269 points per 100 face.
 This is an explicitly chosen research screen, not an exchange or Bloomberg
 standard. Differences can reflect settlement, source, early redemption,
 changed terms or quote/yield mismatches. Nonpositive and above-100% yields

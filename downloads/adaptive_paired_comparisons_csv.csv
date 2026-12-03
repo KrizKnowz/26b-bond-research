@@ -1,0 +1,14 @@
+model,baseline,n,dates,mae_change_bps,ci_low,ci_high,interval
+p1_dynamic,p1,263645,106,-0.08478720721145125,-0.13330185220261426,-0.041864545815708414,paired whole-date pointwise 95%; no multiple-comparison adjustment
+p1_market_aligned,p1,263645,106,-0.06096295380427561,-0.07978754711558765,-0.043850185462860486,paired whole-date pointwise 95%; no multiple-comparison adjustment
+p1_combined,p1,263645,106,-0.15733785589509952,-0.21623964324490483,-0.10591129944114605,paired whole-date pointwise 95%; no multiple-comparison adjustment
+b3_relative_ridge,b3,263645,106,-0.33262778236737134,-1.081709731432431,0.07823682533905305,paired whole-date pointwise 95%; no multiple-comparison adjustment
+b3_relative_huber,b3,263645,106,-1.2218262046842219,-2.2493164806933374,-0.5256783521240393,paired whole-date pointwise 95%; no multiple-comparison adjustment
+b3_relative_absolute,b3,263645,106,-1.2338022911110986,-2.2755828156950164,-0.5311046107316895,paired whole-date pointwise 95%; no multiple-comparison adjustment
+integrated_relative_ridge,integrated,263645,106,0.04183703127474853,-0.0883747491400067,0.13932346273272503,paired whole-date pointwise 95%; no multiple-comparison adjustment
+integrated_relative_huber,integrated,263645,106,-0.3759402761284467,-0.530553795583956,-0.26000105197835804,paired whole-date pointwise 95%; no multiple-comparison adjustment
+integrated_relative_absolute,integrated,263645,106,-0.2519200218278831,-0.41931910001541445,-0.12288107830762363,paired whole-date pointwise 95%; no multiple-comparison adjustment
+b3_tracker_ridge,b3,263645,106,-0.5172334802401382,-1.357933208449831,0.0052384968664148865,paired whole-date pointwise 95%; no multiple-comparison adjustment
+integrated_combined_ridge,integrated,263645,106,-0.03783029063223544,-0.25848657486284343,0.2258305715422923,paired whole-date pointwise 95%; no multiple-comparison adjustment
+integrated_relative_absolute,p1,263645,106,0.14675005102572514,0.07698038186000616,0.22022033465737278,paired whole-date pointwise 95%; no multiple-comparison adjustment
+b3_relative_absolute,p1,263645,106,0.7842258012564395,0.37012409843331473,1.4363964746574638,paired whole-date pointwise 95%; no multiple-comparison adjustment

@@ -54,7 +54,7 @@
       "owner_etf_return",
       "cusip fixed effect"
     ],
-    "label": "B3",
+    "label": "Previous-price regression",
     "limitations": [
       "Predictions estimate observed transaction prices, not directly observed latent fair value.",
       "Current holdings and Bloomberg classifications are retrospective snapshots.",
@@ -96,7 +96,7 @@
       "ETF cash distributions",
       "ETF membership"
     ],
-    "label": "P0 + P1",
+    "label": "ETF-adjusted fair value",
     "limitations": [
       "Predictions estimate observed transaction prices, not directly observed latent fair value.",
       "Current holdings and Bloomberg classifications are retrospective snapshots.",
@@ -168,7 +168,7 @@
       "prior_month_reliability_class",
       "cusip fixed effect"
     ],
-    "label": "Integrated \u00b7 P1 \u2192 B3",
+    "label": "ETF-adjusted fair value + regression",
     "limitations": [
       "Predictions estimate observed transaction prices, not directly observed latent fair value.",
       "Current holdings and Bloomberg classifications are retrospective snapshots.",
@@ -178,7 +178,7 @@
       "P1-to-integrated differences isolate the added residual correction on identical targets."
     ],
     "training": [
-      "January\u2013February provide initial training; monthly forecasts run March\u2013September using all eligible prior outcomes.",
+      "January\u2013February provide initial training; monthly forecasts begin in March and continue through the saved data end using all eligible prior outcomes.",
       "The P1 anchor is identical to the standalone P1 benchmark in every evaluation month.",
       "P1 calibration and residual regression are fitted within the historical training fold; neither uses evaluation-month outcomes.",
       "P0, P1 levels, last-price levels, ETF returns and current pricing gaps are excluded from regressors."

@@ -1,6 +1,6 @@
 # Three-model bond price comparison
 
-Data through **2026-09-25**. Evaluate **2026-03-02 onward** on 405,564 identical single-print targets.
+Data through **2026-11-30**. Evaluate **2026-03-02 onward** on 564,992 identical single-print targets.
 
 The headline models are existing B3, P1 with prior-data calibration, and the same P1 plus a B3-style residual correction. P0 is an internal P1 construction step; earlier sector/rating and trading studies remain historical analyses.
 
@@ -22,17 +22,17 @@ P1 fallbacks and unknown bond categories are retained and counted. The current l
 
 | Model | Observations | MAE (bps) | RMSE (bps) | Bias (bps) |
 |---|---:|---:|---:|---:|
-| b3 | 405,564 | 20.939 | 56.918 | -0.338 |
-| p1 | 405,564 | 19.685 | 56.338 | 0.336 |
-| p1_b3 | 405,564 | 20.031 | 56.253 | 0.391 |
+| b3 | 564,992 | 23.465 | 111.566 | 0.794 |
+| p1 | 564,992 | 21.679 | 75.436 | 0.900 |
+| p1_b3 | 564,992 | 22.093 | 75.159 | 1.016 |
 
 Errors are `10000 * (predicted / observed - 1)`. All three models retain every evaluated row; nonpositive forecasts are counted, not clipped or removed.
 
 | Comparison | Date-block MAE difference (bps) | 95% interval |
 |---|---:|---:|
-| p1_b3 − p1 | 0.346 | [0.291, 0.398] |
-| p1_b3 − b3 | -0.908 | [-1.105, -0.737] |
-| p1 − b3 | -1.254 | [-1.445, -1.074] |
+| p1_b3 − p1 | 0.414 | [0.334, 0.511] |
+| p1_b3 − b3 | -1.372 | [-2.119, -0.820] |
+| p1 − b3 | -1.786 | [-2.602, -1.186] |
 
 Date and bond bootstrap intervals are separate cluster analyses, not joint two-way intervals. This period has already been inspected and is not a fresh untouched holdout. Current ETF membership, Bloomberg sectors/ratings, and reconstructed fixed P1 betas remain retrospective research conventions. Sector/rating are descriptive error groups only.
 

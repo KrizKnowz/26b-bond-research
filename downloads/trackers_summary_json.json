@@ -1,0 +1,58 @@
+{
+  "cohort_experiment": null,
+  "cohort_mode": "full_common_sample",
+  "config": {
+    "bootstrap_draws": 2000,
+    "formation_end": "2026-04-30",
+    "formation_start": "2026-01-02",
+    "minimum_beta_t": 3.0,
+    "minimum_returns": 20,
+    "refresh_sessions": 60,
+    "seed": 261204
+  },
+  "created_at": "2026-12-03 09:02:23.212158+00:00",
+  "limitations": [
+    "The package includes positive lists and reported tables, but no complete formation population or implementation. Absence from a supplied list does not mean Non-tracker.",
+    "The local daily reconstruction uses the audited co-movement panel and is a separate classification, not an exact reproduction of Pinle's daily rule. Shared HYG/JNK bonds retain the existing owner-ETF blend.",
+    "January\u2013April labels are used only from May. Monthly refresh uses earlier completed market dates and frozen local formation thresholds. No labels are applied to March\u2013April predictions.",
+    "Current sector, rating and ETF membership references are retrospective. Execution timestamps do not establish actual TRACE dissemination availability.",
+    "Tracker groups are diagnostics, not added forecast inputs. The three baseline models and their predictions are unchanged.",
+    "Intervals are paired whole-date bootstrap percentile intervals, pointwise 95%; these periods have already been inspected.",
+    "Supplied quote-rule and October statistics remain attributed research context. Local price predictions are separately scored only through the reported sample end; no executable quotes or fills are inferred."
+  ],
+  "provenance": {
+    "author": "Pinle Jiang",
+    "available_from": "2026-05-01",
+    "daily_trackers": 472,
+    "github_commit": "2874c5acbc2d26a2535432cf369eebbe1d8150c7",
+    "github_url": "https://github.com/KrizKnowz/26B/commit/2874c5acbc2d26a2535432cf369eebbe1d8150c7",
+    "overlap": 307,
+    "team_trackers": 449,
+    "union": 614
+  },
+  "reproduction_applicable": false,
+  "rules": {
+    "available_from": "2026-05-01",
+    "definition": "Local reconstruction: completed co-movement daily side-adjusted last-batch returns and their matched-gap owner-ETF returns; HC1 beta t; 1\u20135-session gaps retained. This is not Pinle's missing daily implementation.",
+    "eligible_bonds": 1373,
+    "last_observation": "2026-11-30",
+    "rho_high": 0.605424604318495,
+    "rho_low": 0.45455731473265854,
+    "trackers": 456
+  },
+  "run_id": "trackers_2f646f062fceb0fb0a8b",
+  "sample": {
+    "bonds": 1565,
+    "dates": 147,
+    "end": "2026-11-30",
+    "n": 361047,
+    "session": "10:00 inclusive to 15:30 exclusive ET",
+    "start": "2026-05-01"
+  },
+  "snapshot_run_id": "dashboard_fc2e868c9d8092b143f6",
+  "source_runs": {
+    "comovement": "comovement_b8a188cfe2ee6a0218fc",
+    "three_model": "three_model_f13ae8eb9666fcab6927"
+  },
+  "supplied_results_reproduced": false
+}

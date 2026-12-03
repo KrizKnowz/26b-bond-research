@@ -765,6 +765,7 @@ cusip,membership,median,count,h,h_bps,fit_end,method
 46284VAQ4,both_HYG_and_JNK,0.0005519172112071757,66,0.0005695519232325022,5.695519232325022,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
 46284VAR2,both_HYG_and_JNK,,0,0.0006277464729160798,6.277464729160798,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
 46285MAA8,both_HYG_and_JNK,0.00047602977935090607,14,0.000565274893212773,5.65274893212773,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
+46501MAA6,JNK_only,,0,0.0007638548721464744,7.638548721464744,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
 46567TAC8,JNK_only,0.00034356191389406376,6,0.000666864189472841,6.6686418947284105,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
 465965AC5,JNK_only,0.0011933196881643848,22,0.0009888126329177609,9.88812632917761,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
 469815AK0,JNK_only,0.001920774235505851,4,0.0009566747660397038,9.566747660397038,2026-03-31,median log-price-change / side-change on <=60m pairs; membership shrinkage
